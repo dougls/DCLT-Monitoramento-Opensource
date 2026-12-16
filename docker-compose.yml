@@ -11,7 +11,7 @@ services:
   # ---------------------------------------------------------------------------
   # MYSQL DATABASE - Banco de dados para o Zabbix
   # ---------------------------------------------------------------------------
-  zabbix-db:
+  zabbix-mysql:
     image: mysql:8.0
     container_name: zabbix-mysql
     
@@ -24,7 +24,7 @@ services:
     
     # Volume persistente para dados do MySQL
     volumes:
-      - zabbix-db-data:/var/lib/mysql           # Dados persistentes do MySQL
+      - zabbix-mysql-data:/var/lib/mysql           # Dados persistentes do MySQL
     
     networks:
       - zabbix-net
@@ -49,7 +49,7 @@ services:
     # Configurações de conexão com banco e otimizações
     environment:
       # Configurações de banco de dados
-      DB_SERVER_HOST: zabbix-db                 # Host do banco (nome do container)
+      DB_SERVER_HOST: zabbix-mysql                 # Host do banco (nome do container)
       MYSQL_DATABASE: zabbix                    # Nome do banco
       MYSQL_USER: zabbix                        # Usuário do banco
       MYSQL_PASSWORD: senha_sumpimpa1           # Senha do banco
@@ -81,7 +81,7 @@ services:
     
     # Aguarda o banco estar saudável antes de iniciar
     depends_on:
-      zabbix-db:
+      zabbix-mysql:
         condition: service_healthy
     restart: unless-stopped
 
@@ -95,7 +95,7 @@ services:
     # Configurações de conexão e localização
     environment:
       ZBX_SERVER_HOST: zabbix-server            # Host do Zabbix Server
-      DB_SERVER_HOST: zabbix-db                 # Host do banco de dados
+      DB_SERVER_HOST: zabbix-mysql                 # Host do banco de dados
       MYSQL_DATABASE: zabbix                    # Nome do banco
       MYSQL_USER: zabbix                        # Usuário do banco
       MYSQL_PASSWORD: senha_sumpimpa1           # Senha do banco
@@ -113,7 +113,7 @@ services:
     depends_on:
       zabbix-server:
         condition: service_started
-      zabbix-db:
+      zabbix-mysql:
         condition: service_healthy
     restart: unless-stopped
 
@@ -146,7 +146,7 @@ services:
 # VOLUMES PERSISTENTES - Para manter dados entre reinicializações
 # -----------------------------------------------------------------------------
 volumes:
-  zabbix-db-data:       # Dados do MySQL (banco de dados, configurações)
+  zabbix-mysql-data:       # Dados do MySQL (banco de dados, configurações)
   zabbix-server-data:   # Dados do Zabbix Server (configurações, cache)
 
 # -----------------------------------------------------------------------------
