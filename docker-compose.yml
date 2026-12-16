@@ -19,8 +19,8 @@ services:
     environment:
       MYSQL_DATABASE: zabbix                    # Nome do banco de dados do Zabbix
       MYSQL_USER: zabbix                        # Usuário do banco para o Zabbix
-      MYSQL_PASSWORD: zabbix_password           # Senha do usuário zabbix (ALTERAR EM PRODUÇÃO)
-      MYSQL_ROOT_PASSWORD: root_password        # Senha do root MySQL (ALTERAR EM PRODUÇÃO)
+      MYSQL_PASSWORD: senha_sumpimpa1           # Senha do usuário zabbix (ALTERAR EM PRODUÇÃO)
+      MYSQL_ROOT_PASSWORD: senha_root_12        # Senha do root MySQL (ALTERAR EM PRODUÇÃO)
     
     # Volume persistente para dados do MySQL
     volumes:
@@ -52,8 +52,8 @@ services:
       DB_SERVER_HOST: zabbix-db                 # Host do banco (nome do container)
       MYSQL_DATABASE: zabbix                    # Nome do banco
       MYSQL_USER: zabbix                        # Usuário do banco
-      MYSQL_PASSWORD: zabbix_password           # Senha do banco
-      MYSQL_ROOT_PASSWORD: root_password        # Senha root do MySQL
+      MYSQL_PASSWORD: senha_sumpimpa1           # Senha do banco
+      MYSQL_ROOT_PASSWORD: senha_root_12        # Senha root do MySQL
       
       # Configurações de armazenamento e performance
       ZBX_HISTORYSTORAGETYPES: log,text         # Tipos de dados históricos armazenados
@@ -98,8 +98,8 @@ services:
       DB_SERVER_HOST: zabbix-db                 # Host do banco de dados
       MYSQL_DATABASE: zabbix                    # Nome do banco
       MYSQL_USER: zabbix                        # Usuário do banco
-      MYSQL_PASSWORD: zabbix_password           # Senha do banco
-      MYSQL_ROOT_PASSWORD: root_password        # Senha root do MySQL
+      MYSQL_PASSWORD: senha_sumpimpa1           # Senha do banco
+      MYSQL_ROOT_PASSWORD: senha_root_12        # Senha root do MySQL
       PHP_TZ: America/Sao_Paulo                 # Timezone (ajustar conforme localização)
     
     # Porta de acesso à interface web
@@ -116,11 +116,6 @@ services:
       zabbix-db:
         condition: service_healthy
     restart: unless-stopped
-    
-    # Delay de 20 segundos para garantir que o Zabbix Server esteja completamente inicializado
-    command: >
-      sh -c "sleep 20 && 
-             /usr/bin/docker-entrypoint.sh"
 
   # ---------------------------------------------------------------------------
   # ZABBIX AGENT - Agente local para monitoramento do próprio servidor
